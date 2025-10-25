@@ -15,5 +15,15 @@ except Exception as e:
             'styl': ['IPA', 'Lager', 'Ciemne', 'Lager', 'Pszeniczne', 'Ciemne', 'Jasne', 'Ciemne']}
     df = pd.DataFrame(data)
 
-print(df)
+# print(df)
+# Statystyka numeryczna
+kolumny_numeryczne = df.select_dtypes(include=[np.number]).columns
 
+if len(kolumny_numeryczne) > 0:
+    print ("Statystyki dla cech numerycznych:")
+    print(df[kolumny_numeryczne].describe())
+else:
+    print("brak kolumn numerycznych w danych")
+# print(kolumny_numeryczne)
+
+# print(df.describe())
